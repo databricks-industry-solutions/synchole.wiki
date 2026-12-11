@@ -51,9 +51,6 @@ For example `audit.{table_lower}_changes` gives `audit.salesorder_changes`. A ch
 | -------------------- | ------------------------------------------------------------------------------------------ |
 | `{start}`, `{end}`   | The window, as timestamp literals (`'2026-11-01T00:00:00'` on SQL Server); required        |
 | `{temp_table}`       | SQL Server: the global temp table (`##sh_chg_…`) the procedure must fill with the changed keys and `change_time_column` |
-| `{multi_key}`        | `1` when the table has more than one key column, else `0`                                  |
-| `{skip_change_time}` | `1` when the config row sets `skip_change_time`, else `0`                                  |
-| `{columns}`          | The config row's `change_columns` as a quoted string, or `NULL`                            |
 
 Every value is a validated name, a number or a quoted literal; the template itself is the only SQL you write, so
 treat `change_tracking_profiles` like the JDBC URLs in the config table and let only admins change it. A trailing
@@ -63,8 +60,7 @@ A SQL Server procedure that fills a temp table, with made-up names:
 
 ```sql
 EXEC audit.list_changed_rows
-  @table = N'{table}', @from = {start}, @to = {end}, @into = N'{temp_table}',
-  @all_keys = {multi_key}, @no_time = {skip_change_time}, @only = {columns}
+  @table = N'{table}', @from = {start}, @to = {end}, @into = N'{temp_table}'
 ```
 
 On Postgres the JDBC driver can't return rows after a `CALL`, so the call is a function that a `SELECT` can run,

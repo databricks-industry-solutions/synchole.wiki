@@ -119,4 +119,4 @@ Selected when `change_tracking = 'change_procedure'`. Some source systems instea
 - **SQL Server** — the procedure fills a global temp table that SyncHole names (`{temp_table}`). Its keys and change times (`change_time_column`) come back over one connection, and the source rows are read in `num_partitions` key ranges when the first key is an integer and the changed keys are dense enough; otherwise they are joined on the source over one connection
 - **Postgres** — the procedure writes its results to the profile's `results_table`, which is then read joined to the source
 - The watermark is the end of the last window, in whole seconds
-- `key_columns` is required and must be plain column names, as must `source_table_name`; `change_columns` and `skip_change_time` are passed to the procedure as `{columns}` and `{skip_change_time}`
+- `key_columns` is required and must be plain column names, as must `source_table_name`

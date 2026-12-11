@@ -98,7 +98,7 @@ that opens the release notes (`client/src/components/ReleaseNotice.tsx`).
 - **Tags must be the app version**, as `vX.Y.Z` or `X.Y.Z`, so publish each release with the tag of the
   `package.json` `version` it ships. Drafts and pre-releases are never "latest", so they never trigger the notice.
 - **Repository:** set `SYNCHOLE_RELEASES_REPO` (in `app.yaml` or `.env`) to another `owner/name`, or to an empty
-  value to turn the check off. Default: `erinaldidb/synchole`.
+  value to turn the check off. Default: `databricks-industry-solutions/synchole`.
 - **Network:** the server calls the GitHub API without a token, which allows 60 calls an hour per outbound IP.
   Answers are cached for an hour (15 minutes after a failure). Failures are logged as `releases.check_failed` and
   show no notice.

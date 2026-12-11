@@ -268,8 +268,6 @@ script. A non-zero exit code fails the step.
       "predicateColumn": null,
       "changeTracking": "watermark",
       "changeProfile": null,
-      "changeColumns": null,
-      "skipChangeTime": false,
       "autoCdcFromSnapshot": false,
       "jdbcUrl": null,
       "jdbcUser": null,
@@ -289,7 +287,7 @@ script. A non-zero exit code fails the step.
       "ingestionGroup": "sales",
       "notebooks": {
         "source": "GIT",
-        "gitUrl": "https://github.com/erinaldidb/synchole",
+        "gitUrl": "https://github.com/databricks-industry-solutions/synchole",
         "gitProvider": null,
         "referenceType": "BRANCH",
         "reference": "main"
@@ -386,8 +384,6 @@ Each entry is one row of `jdbc_ingestion_config`. See
 | `predicateColumn`           | `predicate_column`             | string \| null                    |                                                                   |
 | `changeTracking`            | `change_tracking`              | `watermark` \| `change_table` \| `change_procedure` | Default `watermark`. The others need incremental. |
 | `changeProfile`             | `change_profile`               | string \| null                    | Required with `change_table` / `change_procedure`; must be in `profiles`. |
-| `changeColumns`             | `change_columns`               | string \| null                    | With `change_procedure`. Comma-separated.                         |
-| `skipChangeTime`            | `skip_change_time`             | boolean                           | With `change_procedure`. Default `false`.                         |
 | `autoCdcFromSnapshot`       | `auto_cdc_from_snapshot`       | boolean                           | Full only.                                                        |
 | `jdbcUrl`                   | `jdbc_url`                     | string \| null                    | Direct JDBC.                                                      |
 | `jdbcUser`                  | `jdbc_user`                    | string \| null                    | Direct JDBC.                                                      |

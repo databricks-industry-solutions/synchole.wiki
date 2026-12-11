@@ -16,7 +16,7 @@ settings = JobProvisioningSettings(
     foreach_concurrency=4,
     cdc_pipeline_file_path="/Workspace/Users/<user>/synchole/src/synchole/pipeline_bootstrap.py",
     # cdc_pipeline_id="<pipeline-uuid>",   # reuse an existing pipeline instead
-    git_url="https://github.com/erinaldidb/synchole",   # empty = workspace notebook paths
+    git_url="https://github.com/databricks-industry-solutions/synchole",   # empty = workspace notebook paths
     git_branch="main",
     # git_tag="v0.4.0",                    # or git_commit="<sha>": pin the notebooks instead of the branch
     # git_provider="gitHubEnterprise",     # only for a self-hosted Git server; detected otherwise
